@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классическая библиотека - Каталог</title>
+    <style>
+        /* Стили обнуления */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Базовые стили */
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5f5dc;
+            color: #8B4513;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка сайта */
+        .header {
+            background: linear-gradient(135deg, #d2b48c, #f5deb3);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(139, 69, 19, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #8B4513;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .nav__list {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav__link {
+            color: #8B4513;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav__link:hover,
+        .nav__link--active {
+            background-color: #8B4513;
+            color: #f5deb3;
+        }
+        
+        /* Мобильное меню */
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #8B4513;
+            cursor: pointer;
+        }
+        
+        /* Слайдер */
+        .slider {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+            margin-top: 2rem;
+        }
+        
+        .slider__container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .slider__slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .slider__image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slider__content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(139, 69, 19, 0.8));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .slider__title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slider__description {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .slider__button {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: #f5deb3;
+            color: #8B4513;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .slider__button:hover {
+            background: #8B4513;
+            color: #f5deb3;
+            transform: translateY(-2px);
+        }
+        
+        .slider__nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(245, 222, 179, 0.7);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #8B4513;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .slider__nav:hover {
+            background: rgba(139, 69, 19, 0.8);
+            color: #f5deb3;
+        }
+        
+        .slider__nav--prev {
+            left: 20px;
+        }
+        
+        .slider__nav--next {
+            right: 20px;
+        }
+        
+        .slider__indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider__indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(245, 222, 179, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider__indicator.active {
+            background: #f5deb3;
+            transform: scale(1.2);
+        }
+        
+        /* Хлебные крошки */
+        .breadcrumbs {
+            padding: 20px 0;
+            background-color: #f8f4e9;
+        }
+        
+        .breadcrumbs__list {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .breadcrumbs__item:not(:last-child)::after {
+            content: ">";
+            margin-left: 10px;
+        }
+        
+        /* Основной контент */
+        .catalog {
+            padding: 40px 0;
+        }
+        
+        .catalog__container {
+            display: flex;
+            gap: 30px;
+        }
+        
+        /* Сайдбар фильтров */
+        .filters {
+            flex: 0 0 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
+        }
+        
+        .filters__title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #8B4513;
+            border-bottom: 2px solid #f5deb3;
+            padding-bottom: 10px;
+        }
+        
+        .filter-group {
+            margin-bottom: 25px;
+        }
+        
+        .filter-group__title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #8B4513;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Кнопки */
+        .button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .button:hover {
+            background: #a0522d;
+            transform: translateY(-2px);
+        }
+        
+        .button--secondary {
+            background: transparent;
+            border: 2px solid #8B4513;
+            color: #8B4513;
+        }
+        
+        .button--secondary:hover {
+            background: #8B4513;
+            color: white;
+        }
+        
+        /* Сетка книг */
+        .books {
+            flex: 1;
+        }
+        
+        .books-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #8B4513;
+        }
+        
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fff;
+            color: #8B4513;
+        }
+        
+        .books-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
+            transition: transform 0.3s ease;
+            flex: 1 1 calc(33.333% - 2rem);
+            min-width: 280px;
+            max-width: 350px;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .book-card__image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #d2b48c, #f5deb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+        }
+        
+        .book-card__content {
+            padding: 1.5rem;
+        }
+        
+        .book-card__title {
+            font-size: 1.3rem;
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+        
+        .book-card__author {
+            color: #a0522d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .book-card__price {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Пагинация */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination__item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .pagination__item:hover,
+        .pagination__item--active {
+            background: #8B4513;
+            color: #fff;
+        }
+        
+        /* Подвал сайта */
+        .footer {
+            background: linear-gradient(135deg, #d2b48c, #f5deb3);
+            padding: 3rem 1rem;
+            margin-top: auto;
+        }
+        
+        .footer__container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        
+        .footer__section {
+            flex: 1 1 250px;
+        }
+        
+        .footer__title {
+            font-size: 1.3rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+        
+        .footer__links {
+            list-style: none;
+        }
+        
+        .footer__link {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer__link a {
+            color: #8B4513;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer__link a:hover {
+            color: #a0522d;
+        }
+        
+        .footer__copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(139, 69, 19, 0.3);
+            width: 100%;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .book-card {
+                flex: 1 1 calc(50% - 2rem);
+            }
+            
+            .slider__image {
+                height: 350px;
+            }
+            
+            .slider__title {
+                font-size: 1.8rem;
+            }
+            
+            .slider__description {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            .nav__list {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: linear-gradient(135deg, #d2b48c, #f5deb3);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: left 0.3s ease;
+                gap: 2rem;
+            }
+            
+            .nav__list--active {
+                left: 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .catalog__container {
+                flex-direction: column;
+            }
+            
+            .filters {
+                flex: 1;
+            }
+            
+            .books-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .slider__image {
+                height: 300px;
+            }
+            
+            .slider__title {
+                font-size: 1.6rem;
+            }
+            
+            .slider__description {
+                font-size: 0.9rem;
+            }
+            
+            .slider__content {
+                padding: 1.5rem;
+            }
+            
+            .slider__nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .book-card {
+                flex: 1 1 100%;
+            }
+            
+            .footer__container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .slider__image {
+                height: 250px;
+            }
+            
+            .slider__title {
+                font-size: 1.4rem;
+            }
+            
+            .slider__description {
+                font-size: 0.85rem;
+            }
+            
+            .slider__content {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .book-card__content {
+                padding: 1rem;
+            }
+            
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .slider__image {
+                height: 200px;
+            }
+            
+            .slider__title {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .slider__description {
+                font-size: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            
+            .slider__button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            
+            .slider__nav {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .slider__nav--prev {
+                left: 10px;
+            }
+            
+            .slider__nav--next {
+                right: 10px;
+            }
+            
+            .slider__indicator {
+                width: 10px;
+                height: 10px;
+            }
+        }
+        
+        /* Адаптация для разрешения 320px */
+        @media (max-width: 320px) {
+            body {
+                font-size: 14px;
+            }
+            
+            .header__container {
+                flex-wrap: wrap;
+                padding: 0.5rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.5rem;
+            }
+            
+            .mobile-menu {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .books-grid {
+                gap: 1rem;
+            }
+            
+            .book-card {
+                min-width: 100%;
+                margin: 0;
+            }
+            
+            .book-card__image {
+                height: 150px;
+                font-size: 2rem;
+            }
+            
+            .book-card__content {
+                padding: 0.8rem;
+            }
+            
+            .book-card__title {
+                font-size: 1.1rem;
+            }
+            
+            .book-card__price {
+                font-size: 1rem;
+            }
+            
+            .footer {
+                padding: 2rem 0.5rem;
+            }
+            
+            .footer__title {
+                font-size: 1.1rem;
+            }
+            
+            .button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .slider__image {
+                height: 180px;
+            }
+            
+            .slider__title {
+                font-size: 1rem;
+            }
+            
+            .slider__description {
+                font-size: 0.75rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .slider__button {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .slider__content {
+                padding: 0.8rem;
+            }
+            
+            .slider__nav {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .slider__indicators {
+                bottom: 10px;
+            }
+            
+            .slider__indicator {
+                width: 8px;
+                height: 8px;
+            }
+        }
+    </style>
+</head>
+<body class="page">
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="h.html" class="logo">
+                <span class="logo-icon">📚</span>
+                Классическая библиотека
+            </a>
+            
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+            
+            <nav class="nav">
+                <ul class="nav__list" id="navList">
+                    <li><a href="h.html" class="nav__link">Главная</a></li>
+                    <li><a href="h1.html" class="nav__link nav__link--active">Каталог</a></li>
+                    <li><a href="#" class="nav__link">Авторы</a></li>
+                    <li><a href="#" class="nav__link">О нас</a></li>
+                    <li><a href="#" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Слайдер для каталога -->
+    <section class="slider" id="slider">
+        <div class="slider__container" id="sliderContainer">
+            <div class="slider__slide">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Русская классика" class="slider__image">
+                <div class="slider__content">
+                    <h2 class="slider__title">Русская классика</h2>
+                    <p class="slider__description">Откройте для себя лучшие произведения русских писателей - от Пушкина до Булгакова</p>
+                    <a href="#" class="slider__button">Смотреть коллекцию</a>
+                </div>
+            </div>
+            <div class="slider__slide">
+                <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Зарубежная литература" class="slider__image">
+                <div class="slider__content">
+                    <h2 class="slider__title">Зарубежная литература</h2>
+                    <p class="slider__description">Шедевры мировой литературы от Шекспира до Хемингуэя в качественных изданиях</p>
+                    <a href="#" class="slider__button">Изучить зарубежную классику</a>
+                </div>
+            </div>
+            <div class="slider__slide">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Специальные предложения" class="slider__image">
+                <div class="slider__content">
+                    <h2 class="slider__title">Специальные предложения</h2>
+                    <p class="slider__description">Скидки до 30% на избранные произведения классической литературы</p>
+                    <a href="#" class="slider__button">Посмотреть акции</a>
+                </div>
+            </div>
+        </div>
+        
+        <button class="slider__nav slider__nav--prev" id="prevBtn">❮</button>
+        <button class="slider__nav slider__nav--next" id="nextBtn">❯</button>
+        
+        <div class="slider__indicators" id="sliderIndicators">
+            <button class="slider__indicator active" data-slide="0"></button>
+            <button class="slider__indicator" data-slide="1"></button>
+            <button class="slider__indicator" data-slide="2"></button>
+        </div>
+    </section>
+
+    <!-- Хлебные крошки -->
+    <section class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs__list">
+                <li class="breadcrumbs__item"><a href="h.html">Главная</a></li>
+                <li class="breadcrumbs__item">Каталог</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <section class="catalog">
+        <div class="container catalog__container">
+            <!-- Сайдбар фильтров -->
+            <aside class="filters">
+                <h2 class="filters__title">Фильтры</h2>
+                
+                <div class="filter-group">
+                    <h3 class="filter-group__title">Категории</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" checked>
+                            Художественная литература
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Научная литература
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Детские книги
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Фантастика
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Детективы
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3 class="filter-group__title">Цена</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="price" checked>
+                            Любая
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="price">
+                            До 500 ₽
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="price">
+                            500 - 1000 ₽
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="price">
+                            Свыше 1000 ₽
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3 class="filter-group__title">Авторы</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Фёдор Достоевский
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Лев Толстой
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Михаил Булгаков
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            Антон Чехов
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="button">Применить фильтры</button>
+            </aside>
+            
+            <!-- Сетка книг -->
+            <main class="books">
+                <div class="books-header">
+                    <h1 class="section-title">Каталог книг</h1>
+                    <select class="sort-select">
+                        <option>По популярности</option>
+                        <option>По цене (сначала дешевые)</option>
+                        <option>По цене (сначала дорогие)</option>
+                        <option>По алфавиту (А-Я)</option>
+                        <option>По алфавиту (Я-А)</option>
+                    </select>
+                </div>
+                
+                <div class="books-grid">
+                    <!-- Книга 1 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📘</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Преступление и наказание</h3>
+                            <p class="book-card__author">Фёдор Достоевский</p>
+                            <p class="book-card__price">950 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 2 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📗</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Анна Каренина</h3>
+                            <p class="book-card__author">Лев Толстой</p>
+                            <p class="book-card__price">1100 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 3 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📙</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Мастер и Маргарита</h3>
+                            <p class="book-card__author">Михаил Булгаков</p>
+                            <p class="book-card__price">890 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 4 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📕</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Война и мир</h3>
+                            <p class="book-card__author">Лев Толстой</p>
+                            <p class="book-card__price">1350 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 5 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📓</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Братья Карамазовы</h3>
+                            <p class="book-card__author">Фёдор Достоевский</p>
+                            <p class="book-card__price">1200 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 6 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📔</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Отцы и дети</h3>
+                            <p class="book-card__author">Иван Тургенев</p>
+                            <p class="book-card__price">750 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 7 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📒</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Мёртвые души</h3>
+                            <p class="book-card__author">Николай Гоголь</p>
+                            <p class="book-card__price">820 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Книга 8 -->
+                    <div class="book-card">
+                        <div class="book-card__image">📚</div>
+                        <div class="book-card__content">
+                            <h3 class="book-card__title">Евгений Онегин</h3>
+                            <p class="book-card__author">Александр Пушкин</p>
+                            <p class="book-card__price">680 ₽</p>
+                            <a href="#" class="button button--secondary">В корзину</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Пагинация -->
+                <div class="pagination">
+                    <a href="#" class="pagination__item">←</a>
+                    <a href="#" class="pagination__item pagination__item--active">1</a>
+                    <a href="#" class="pagination__item">2</a>
+                    <a href="#" class="pagination__item">3</a>
+                    <a href="#" class="pagination__item">→</a>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__section">
+                <h3 class="footer__title">О библиотеке</h3>
+                <p>Мы предлагаем лучшие классические произведения мировой литературы в качественных изданиях.</p>
+            </div>
+            
+            <div class="footer__section">
+                <h3 class="footer__title">Навигация</h3>
+                <ul class="footer__links">
+                    <li class="footer__link"><a href="h.html">Главная</a></li>
+                    <li class="footer__link"><a href="h1.html">Каталог</a></li>
+                    <li class="footer__link"><a href="#">Авторы</a></li>
+                    <li class="footer__link"><a href="#">О нас</a></li>
+                    <li class="footer__link"><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer__section">
+                <h3 class="footer__title">Контакты</h3>
+                <ul class="footer__links">
+                    <li class="footer__link">📞 +375-33-903-6396</li>
+                    <li class="footer__link">✉️ info@classic-library.ru</li>
+                    <li class="footer__link">📍 Минск, ул. Аладовых, д. 15</li>
+                </ul>
+            </div>
+            
+            <div class="footer__copyright">
+                <p>© 2025 Классическая библиотека. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('mobileMenu').addEventListener('click', function() {
+            document.getElementById('navList').classList.toggle('nav__list--active');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.nav__link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navList').classList.remove('nav__list--active');
+            });
+        });
+
+        // Слайдер
+        const sliderContainer = document.getElementById('sliderContainer');
+        const slides = document.querySelectorAll('.slider__slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicators = document.querySelectorAll('.slider__indicator');
+        
+        let currentSlide = 0;
+        const slideCount = slides.length;
+        
+        // Функция для перехода к определенному слайду
+        function goToSlide(slideIndex) {
+            if (slideIndex < 0) {
+                currentSlide = slideCount - 1;
+            } else if (slideIndex >= slideCount) {
+                currentSlide = 0;
+            } else {
+                currentSlide = slideIndex;
+            }
+            
+            sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Обновление индикаторов
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        // Переход к следующему слайду
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+        
+        // Переход к предыдущему слайду
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+        
+        // Обработчики событий для кнопок навигации
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // Обработчики событий для индикаторов
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+            });
+        });
+        
+        // Автоматическое перелистывание слайдов
+        let slideInterval = setInterval(nextSlide, 5000);
+        
+        // Остановка автоматического перелистывания при наведении мыши
+        const slider = document.getElementById('slider');
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        // Возобновление автоматического перелистывания при уходе мыши
+        slider.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>
